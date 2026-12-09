@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal of the Day UI</title>
+    <!-- updating script tag to add type=module -->
+    <script type="module" src="app.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>What is the featured meal of the day?</h1>
+        <p>The featured meal of the day. Select the flavor/type of food craved, whether it's a workday, if you're
+            feeling lazy, and how much
+            you're willing to spend.</p>
+
+        <form id="mealForm" novalidate>
+            <input type="hidden" id="order-id">
+            <fieldset>
+                <legend>Flavor/Type of Food</legend>
+                <div class="form-group">
+                    <p class="radio-group-heading">Flavor/Type of Food Craved:</p>
+                    <div class="radio-group">
+                        <label for="foodSpicy">
+                            <input type="radio" id="foodSpicy" name="foodType" value="spicy">
+                            Spicy Food
+                        </label>
+                        <label for="foodComfort">
+                            <input type="radio" id="foodComfort" name="foodType" value="comfort">
+                            Comfort Food
+                        </label>
+                        <label for="foodHearty">
+                            <input type="radio" id="foodHearty" name="foodType" value="hearty">
+                            Hearty Food
+                        </label>
+                        <label for="foodSweet">
+                            <input type="radio" id="foodSweet" name="foodType" value="sweet">
+                            Sweet Food
+                        </label>
+                    </div>
+                    <span id="foodTypeError" class="error-message"></span>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Meal Price Limit</legend>
+                <div class="form-group">
+                    <label for="mealPriceLimit">Max Amount to Spend on Meal ($):</label>
+                    <input type="number" id="mealPriceLimit" value="1" placeholder="e.g., 5, 10, 20 (without $ sign)">
+                    <span id="mealPriceLimitError" class="error-message"></span>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Workday</legend>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isWorkday">
+                    <label for="isWorkday">Check if it's a workday</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Lazy</legend>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isLazy">
+                    <label for="isLazy">Check if feeling lazy</label>
+                </div>
+            </fieldset>
+
+            <button type="submit" id="submitButton">Meal of the Day</button>
+            <button type="button" id="clearFormButton" class="secondary-button">Clear Form</button>
+        </form>
+
+        <section id="decision" class="results-container" style="display: none;">
+            <h2>Current Entry's Meal:</h2>
+            <p id="meal" class="highlight-total">Meal goes here</p>
+            <div id="breakdown">
+                <h3>Breakdown:</h3>
+                <ul>
+                    <li id="factorFoodType">Food Type: category</li>
+                    <li id="factorMealPriceLimit">Meal Price Limit: value</li>
+                    <li id="factorMealPriceTier">Meal Price Tier: category</li>
+                    <li id="factorWorkday">Workday: value</li>
+                    <li id="factorLazy">Lazy: value</li>
+                </ul>
+            </div>
+            <p class="note"><em>The meal of the day~</em></p>
+        </section>
+
+        <section class="table-container">
+            <h2>Your Saved Meal Entries</h2>
+            <table id="mealTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Food Type</th>
+                        <th>Meal Price Limit</th>
+                        <th>Meal Price Tier</th>
+                        <th>Workday</th>
+                        <th>Lazy</th>
+                        <th>Meal of the Day</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="meal-list">
+
+                </tbody>
+            </table>
+            <p id="noEntriesMessage" class="note" style="display: block;">No entries saved yet.</p>
+        </section>
+
+
+
+    </main>
+
+</body>
+
+</html>
